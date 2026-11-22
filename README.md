@@ -8,8 +8,8 @@ Currículo em várias páginas: o núcleo apresenta perfil, trajetória, compet�
 |---|---|---|
 | `index.html` | Currículo vivo: perfil, trajetória, projetos, competências, formação, contato | Núcleo retrô-futurista (marrom, laranja, amarelo, azul petróleo) |
 | `pages/vmordekai.html` | VMORDEKAI®: design, produto, private label, Design Thinking | VMORDEKAI® (tokens do repositório VMORDEKAI) |
-| `pages/retear.html` | RETEAR®: frentes estruturais, governança aplicada, HUD metal-slung | RETEAR® (Inter, navy/teal, #060606) |
-| `pages/feitura.html` | FEITURA®: frente de convergência, hierarquia e anatomia | FEITURA® (olive, DM Sans/Mono, Libre Baskerville) |
+| `pages/retear.html` | RETEAR: frentes estruturais, governança aplicada, HUD metal-slung | RETEAR (Inter, navy/teal, #060606) |
+| `pages/feitura.html` | FEITURA: frente de convergência, hierarquia e anatomia | FEITURA (olive, DM Sans/Mono, Libre Baskerville) |
 | `pages/agentes-ia.html` | Agentes-IA com aderência a negócios: DT × DDD, governança, contratos, memorandos e SLAs | Núcleo, dominância azul petróleo |
 | `pages/matriz-aderencia.html` | Matriz de Aderência: engenharia de prompt, pipeline de 12 módulos, demonstração | Núcleo, dominância amarelo/marrom |
 
@@ -18,8 +18,8 @@ Currículo em várias páginas: o núcleo apresenta perfil, trajetória, compet�
 ```
 Currículo (index)
 ├── VMORDEKAI®            ecossistema · design, produto, branding, produção
-├── RETEAR®               ecossistema · gestão, rastreabilidade, governança
-│   └── FEITURA®          frente de convergência (origem VMORDEKAI®, método RETEAR®)
+├── RETEAR               ecossistema · gestão, rastreabilidade, governança
+│   └── FEITURA          frente de convergência (origem VMORDEKAI®, método RETEAR)
 └── Agentes-IA            desenvolvimento de agentes com aderência a negócios
     └── Matriz de Aderência   sistema de engenharia de prompt
 ```
@@ -46,9 +46,9 @@ Currículo (index)
 │   ├── core/                     núcleo compartilhado por todas as páginas
 │   │   ├── variables.css         tokens do núcleo (fonte única)
 │   │   ├── base.css              reset, tipografia, revelação
-│   │   ├── navigation.css        navbar (estrutura RETEAR®)
+│   │   ├── navigation.css        navbar (estrutura RETEAR)
 │   │   ├── components.css        componentes do currículo
-│   │   ├── footer.css            footer (estrutura RETEAR®)
+│   │   ├── footer.css            footer (estrutura RETEAR)
 │   │   └── responsive.css        menu mobile e quebras
 │   ├── projetos/                 um arquivo por ID visual
 │   │   ├── vmordekai.css
@@ -80,7 +80,7 @@ Currículo (index)
 │   │       ├── agente.svg
 │   │       └── contrato.svg
 │   └── fonts/
-│       └── LEIA-ME.txt           onde colocar a fonte exclusiva da FEITURA®
+│       └── LEIA-ME.txt           onde colocar a fonte exclusiva da FEITURA
 │
 └── docs/
     └── ARQUITETURA.md            regras de estrutura e manutenção
@@ -88,7 +88,7 @@ Currículo (index)
 
 ## Navbar e footer
 
-Todas as páginas usam a mesma estrutura da RETEAR®:
+Todas as páginas usam a mesma estrutura da RETEAR:
 
 ```html
 <header class="nav" id="navbar">
@@ -117,7 +117,7 @@ No GitHub Pages funciona sem ajuste.
 
 ## Imagens e logos externos
 
-Para não duplicar arquivos pesados, os logos da RETEAR® e as fotos de produto da VMORDEKAI® são lidos dos sites publicados:
+Para não duplicar arquivos pesados, os logos da RETEAR e as fotos de produto da VMORDEKAI® são lidos dos sites publicados:
 
 - `https://victormordekai.github.io/RE-TEAR/assets/logo/`
 - `https://victormordekai.github.io/VMORDEKAI/imagens/produtos/`

@@ -1,5 +1,5 @@
 /* =========================================================
-   retear.js — interações da página RETEAR®
+   retear.js — interações da página RETEAR
    · orb do hero acompanha o cursor (lógica do global.js RETEAR)
    · foco de leitura das frentes estruturais
    · alternância núcleo estratégico × operacional

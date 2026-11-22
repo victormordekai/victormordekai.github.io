@@ -4,7 +4,7 @@
 
 1. **Núcleo único.** `css/core/` e `js/global.js` valem para todas as páginas. Nenhuma página redeclara navbar, footer ou reset.
 2. **Um ID visual por projeto.** Cada projeto tem um par `css/projetos/<projeto>.css` + `js/projetos/<projeto>.js`. Os tokens de cor e fonte do projeto ficam dentro do seletor do `<body>` (`.page-<projeto>`), para não vazar para outras páginas.
-3. **Estrutura RETEAR® na navegação.** Navbar e footer seguem a marcação da RE-TEAR (`#navbar`, `#menu-toggle`, `#nav-menu`, `.footer-inner`), e o comportamento (menu mobile, fechar ao clicar fora, esconder ao rolar) está em `js/global.js`.
+3. **Estrutura RETEAR na navegação.** Navbar e footer seguem a marcação da RE-TEAR (`#navbar`, `#menu-toggle`, `#nav-menu`, `.footer-inner`), e o comportamento (menu mobile, fechar ao clicar fora, esconder ao rolar) está em `js/global.js`.
 4. **Módulos isolados.** Componentes carregados sob demanda (como o HUD `metal-slung`) ficam em `modules/` com CSS e JS próprios em `css/modules/` e `js/modules/`.
 5. **Sem dados inventados.** Números e fatos do currículo seguem a Matriz de Aderência: só entram dados com lastro.
 

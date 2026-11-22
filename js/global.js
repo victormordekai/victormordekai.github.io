@@ -1,6 +1,6 @@
 /* =========================================================
    GLOBAL.JS — infraestrutura compartilhada
-   Lógica de navbar herdada da RETEAR® (menu mobile,
+   Lógica de navbar herdada da RETEAR (menu mobile,
    fechar ao clicar fora, esconder ao rolar) + revelação.
 ========================================================= */
 

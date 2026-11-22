@@ -92,7 +92,7 @@ window.MetalSlung = (() => {
         startY = e.clientY;
         baseX = rect.left - parent.left;
         baseY = rect.top - parent.top;
-        if (readout) readout.textContent = el.dataset.label ? `módulo: ${el.dataset.label}` : 'núcleo: RETEAR®';
+        if (readout) readout.textContent = el.dataset.label ? `módulo: ${el.dataset.label}` : 'núcleo: RETEAR';
         e.preventDefault();
       });
 

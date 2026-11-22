@@ -1,5 +1,5 @@
 /* =========================================================
-   feitura.js — interações da página FEITURA®
+   feitura.js — interações da página FEITURA
    · camadas da frente: abre uma por vez (acordeão)
    · hierarquia: destaca a origem de cada camada
 ========================================================= */
