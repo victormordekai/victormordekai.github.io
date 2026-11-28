@@ -1,5 +1,5 @@
 /* =========================================================
-   vmordekai.js — interações da página VMORDEKAI®
+   vmordekai.js — interações da página VMORDEKAI
    · rotação da imagem do hero
    · stepper de Design Thinking
    · fallback de imagens remotas (GitHub Pages da VMORDEKAI)

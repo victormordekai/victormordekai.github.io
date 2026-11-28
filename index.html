@@ -12,7 +12,7 @@
   <title>Victor Mordekai Ferreira | Governança empresarial, processos, produto e agentes-IA</title>
 
   <meta name="description"
-  content="Currículo vivo de Victor Barros Pedreira Ferreira: gerente de operações e estruturador de sistemas organizacionais. Governança empresarial, processos, desenvolvimento de produto, Design Thinking e agentes de IA com aderência a negócios.">
+  content="Currículo vivo de Victor Barros Pedreira Ferreira: gerente de operações e estruturador de sistemas organizacionais. Governança empresarial, processos, desenvolvimento de produto, Design Thinking e agentes-IA com aderência a negócios.">
 
   <meta name="author" content="Victor Mordekai Ferreira">
   <meta name="theme-color" content="#2a1a10">
@@ -101,7 +101,7 @@
 
           <p>
             Gerente de operações com carreira construída do chão de fábrica à gestão.
-            Integro governança empresarial, processos, desenvolvimento de produto e agentes de IA
+            Integro governança empresarial, processos, desenvolvimento de produto e agentes-IA
             para transformar operações desorganizadas em estruturas previsíveis, rastreáveis e escaláveis.
           </p>
 
@@ -113,27 +113,85 @@
 
         </div>
 
-        <aside class="console" aria-label="Indicadores do case atual">
+        <aside class="console tv" aria-label="TV de projetos: troque o canal" aria-roledescription="carrossel">
 
-          <div class="console-screen">
+          <div class="console-screen" id="tv-screen">
 
-            <div class="console-head">
-              <span>case · ARDOS Sportswear</span>
-              <span>jul/2026 → hoje</span>
-            </div>
+            <div class="tv-static" aria-hidden="true"></div>
 
-            <p class="console-type" id="console-type" aria-live="off"></p>
+            <!-- CANAL 01 · ARDOS -->
+            <section class="channel is-active" data-channel="01" aria-label="Canal 01: ARDOS Sportswear">
+              <div class="console-head">
+                <span>ch 01 · case ARDOS Sportswear</span>
+                <span>jul/2026 → hoje</span>
+              </div>
+              <p class="console-type" id="console-type" aria-live="off"></p>
+              <div class="metrics">
+                <div class="metric"><strong data-count="99" data-suffix="%">99%</strong><span>cobertura de rastreabilidade, do comercial à entrega</span></div>
+                <div class="metric"><strong data-count="7">7</strong><span>agentes-IA criados</span></div>
+                <div class="metric"><strong data-count="14">14</strong><span>pessoas sob gestão</span></div>
+                <div class="metric"><strong data-count="4">4</strong><span>departamentos estruturados</span></div>
+                <div class="metric metric-wide"><strong>+1,04 mi</strong><span>dados correlacionados em indicadores 100% estruturados</span></div>
+              </div>
+            </section>
 
-            <div class="metrics">
-              <div class="metric"><strong data-count="14">14</strong><span>pessoas sob gestão</span></div>
-              <div class="metric"><strong data-count="4">4</strong><span>departamentos estruturados</span></div>
-              <div class="metric"><strong data-count="95" data-suffix="%">95%</strong><span>processos rastreáveis</span></div>
-              <div class="metric"><strong data-count="3">3</strong><span>agentes-IA em operação</span></div>
-            </div>
+            <!-- CANAL 02 · OURELA-IA -->
+            <section class="channel ch-ourela" data-channel="02" aria-label="Canal 02: OURELA-IA" hidden>
+              <div class="console-head">
+                <span>ch 02 · OURELA-IA</span>
+                <span>em desenvolvimento</span>
+              </div>
+              <p class="ch-title">VMORDEKAI-IA</p>
+              <p class="ch-text">Um agente-IA na gerência de operações, à frente de um departamento inteiro de marketing formado por agentes-IA.</p>
+              <ul class="ch-list">
+                <li><b>Mandato</b> definido pela diretoria</li>
+                <li><b>Alçadas</b> por nível de risco</li>
+                <li><b>Registro</b> de cada movimentação</li>
+                <li><b>Salvaguarda</b> diante do imprevisto</li>
+              </ul>
+              <p class="ch-claim">“Sua gestão não para quando você para.”</p>
+            </section>
+
+            <!-- CANAL 03 · MATRIZ DE ADERÊNCIA -->
+            <section class="channel" data-channel="03" aria-label="Canal 03: Matriz de Aderência" hidden>
+              <div class="console-head">
+                <span>ch 03 · Matriz de Aderência</span>
+                <span>engenharia de prompt</span>
+              </div>
+              <p class="ch-title">Um currículo para cada vaga.</p>
+              <p class="ch-text">Pipeline de 12 módulos que mede a aderência real, aponta riscos de rejeição e reescreve o currículo sem inventar dados.</p>
+              <div class="metrics">
+                <div class="metric"><strong>12</strong><span>módulos no pipeline</span></div>
+                <div class="metric"><strong>0</strong><span>dados inventados</span></div>
+              </div>
+              <a class="ch-link" href="pages/matriz-aderencia.html">Testar a demonstração →</a>
+            </section>
+
+            <!-- CANAL 04 · INTERVALO COMERCIAL -->
+            <section class="channel ch-comercial" data-channel="04" aria-label="Canal 04: intervalo comercial" hidden>
+              <div class="console-head">
+                <span>ch 04 · intervalo comercial</span>
+                <span>patrocínio: VM</span>
+              </div>
+              <p class="ch-ad-kicker">Atenção, empresas:</p>
+              <p class="ch-ad">IA é fundamental.<br><em>O diferencial é o profissional</em> que domina Engenharia de Prompt e IA aplicada ao negócio.</p>
+              <a class="ch-link" href="#curriculos">Contrate o diferencial →</a>
+            </section>
 
           </div>
 
-          <div class="console-knobs" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="tv-controls">
+            <div class="tv-dots" role="tablist" aria-label="Canais">
+              <button class="tv-dot is-active" role="tab" aria-selected="true" data-go="0" aria-label="Canal 01"></button>
+              <button class="tv-dot" role="tab" aria-selected="false" data-go="1" aria-label="Canal 02"></button>
+              <button class="tv-dot" role="tab" aria-selected="false" data-go="2" aria-label="Canal 03"></button>
+              <button class="tv-dot" role="tab" aria-selected="false" data-go="3" aria-label="Canal 04"></button>
+            </div>
+            <span class="tv-ch" id="tv-ch" aria-live="polite">CH 01</span>
+            <button class="tv-knob" id="tv-knob" type="button" aria-label="Girar o botão e trocar de canal">
+              <span class="tv-knob-mark" aria-hidden="true"></span>
+            </button>
+          </div>
 
         </aside>
 
@@ -179,7 +237,7 @@
           <div class="pillar"><b>Governança</b><span>Estrutura, papéis, alçadas e rastreabilidade.</span></div>
           <div class="pillar"><b>Processos</b><span>PCP, capacidade, Lean e indicadores por setor.</span></div>
           <div class="pillar"><b>Produto</b><span>Do conceito à viabilidade produtiva, com Design Thinking.</span></div>
-          <div class="pillar"><b>IA aplicada</b><span>Agentes e sistemas com aderência ao negócio.</span></div>
+          <div class="pillar"><b>IA aplicada</b><span>Agentes-IA e sistemas com aderência ao negócio.</span></div>
         </div>
 
       </div>
@@ -223,8 +281,9 @@
                 <li>Delimitou as fronteiras operacionais da diretoria e definiu papéis, responsabilidades e interfaces entre áreas.</li>
                 <li>Conduz PCP, capacidade produtiva, prazos e escalonamento operacional, com capacidade dimensionada para meta de crescimento de 10% ao mês.</li>
                 <li>Estruturou a função de TI e a Governança da Informação da empresa.</li>
-                <li>Concebeu e desenvolve o sistema de governança organizacional da empresa: 6 módulos em operação e 95% dos processos rastreáveis.</li>
-                <li>Desenvolveu 3 agentes de IA em operação no apoio à gestão, com homologação baseada em evidências.</li>
+                <li>Concebeu e desenvolve o sistema de governança organizacional da empresa, com 6 módulos em operação e um painel que cobre 99% dos processos, do comercial à entrega ao cliente.</li>
+                <li>Rastreabilidade efetiva de 95%: a diferença para a cobertura de 99% fica visível como falha de apontamento, localizada por etapa.</li>
+                <li>Criou 7 agentes-IA, que correlacionam mais de 1.040.000 dados em indicadores 100% estruturados, com homologação baseada em evidências.</li>
               </ul>
             </div>
           </article>
@@ -331,14 +390,15 @@
           <div class="eco-node"><b class="wm-vmordekai">VMORDEKAI®</b>design · produto · branding · produção</div>
           <div class="eco-link" aria-hidden="true">⟷</div>
           <div class="eco-node"><b>RETEAR</b>gestão · rastreabilidade · governança</div>
-          <div class="eco-bridge"><span class="wm-feitura">FEITURA</span> · convergência: origem na VMORDEKAI®, método e governança da RETEAR</div>
+          <div class="eco-bridge"><span class="wm-feitura">FEITURA</span> · convergência: origem na VMORDEKAI, método e governança da RETEAR</div>
+          <div class="eco-bridge eco-ourela">OURELA-IA · frente RETEAR de gestão com continuidade e departamentos de agentes-IA</div>
         </div>
 
         <div class="projects">
 
           <a href="pages/vmordekai.html" class="project-card card-vmordekai fade-up">
             <small>Marca autoral · laboratório estratégico</small>
-            <h3 class="wm-vmordekai">VMORDEKAI</h3>
+            <h3 class="wm-vmordekai">VMORDEKAI®</h3>
             <p>Design, desenvolvimento de produto, branding, private label e produção têxtil. Design Thinking aplicado do briefing à viabilidade produtiva.</p>
             <div class="tag-row"><span>Produto</span><span>Design Thinking</span><span>Private label</span></div>
             <span class="go">Abrir projeto</span>
@@ -360,10 +420,25 @@
             <span class="go">Abrir frente</span>
           </a>
 
+          <a href="https://victormordekai.github.io/ourela-ia/" target="_blank" rel="noopener noreferrer" class="project-card card-ourela full fade-up">
+            <span class="dev-badge">Em desenvolvimento</span>
+            <small>Frente estrutural RETEAR · gestão com continuidade</small>
+            <h3>OURELA-IA</h3>
+            <p class="ourela-claim">Sua gestão não para quando você para.</p>
+            <p>
+              Um método para delegar a agentes-IA com mandato, alçadas, memória operacional e registro.
+              Em desenvolvimento dentro da RETEAR: a estruturação de departamentos de agentes-IA, em que
+              os agentes-IA atuam como ferramentas de apoio integral, autônomas dentro da alçada, e as pessoas
+              seguem como agentes-chave das decisões.
+            </p>
+            <div class="tag-row"><span>Mandato e alçadas</span><span>Registro</span><span>Salvaguarda</span><span>Continuidade</span></div>
+            <span class="go">Conhecer a OURELA-IA</span>
+          </a>
+
           <a href="pages/agentes-ia.html" class="project-card card-agentes wide fade-up">
             <small>Desenvolvimento de agentes-IA com aderência a negócios</small>
             <h3>Agentes-IA · DT × DDD</h3>
-            <p>Agentes desenhados a partir do domínio do negócio: Design Thinking para entender o problema, Domain-Driven Design para modelar o domínio e governança para operar com segurança. Inclui engenharia documental: contratos, memorandos e termos de nível de serviço.</p>
+            <p>Agentes-IA desenhados a partir do domínio do negócio: Design Thinking para entender o problema, Domain-Driven Design para modelar o domínio e governança para operar com segurança. Inclui engenharia documental: contratos, memorandos e termos de nível de serviço.</p>
             <div class="tag-row"><span>Design Thinking</span><span>DDD</span><span>Engenharia de prompt</span><span>SLA</span></div>
             <span class="go">Abrir projeto</span>
           </a>
@@ -450,11 +525,11 @@
         <div class="panel" role="tabpanel" id="p-ia" aria-labelledby="t-ia" hidden>
           <div>
             <span class="eyebrow">04 · IA e sistemas</span>
-            <h3>Agentes como ferramentas, não como decisores.</h3>
+            <h3>Agentes-IA como apoio integral, com alçada.</h3>
             <p>Arquitetura que separa interface, controle e dados oficiais, com rastreabilidade de ponta a ponta.</p>
           </div>
           <ul class="skill-list">
-            <li>Desenvolvimento de agentes de IA com aderência a processos de negócio (DT × DDD)</li>
+            <li>Desenvolvimento de agentes-IA com aderência a processos de negócio (DT × DDD)</li>
             <li>Engenharia de prompt aplicada a processos, documentação e análise</li>
             <li>Google Apps Script, Excel avançado/VBA, Power BI, Python, Java, HTML e CSS</li>
             <li>Integração de ERP com vendas e CRM; sistemas em planilha com lógica de ERP</li>
@@ -570,7 +645,7 @@
             <small>CV · 02</small>
             <h3>Gerente de Operações</h3>
             <span class="cv-area">[ Áreas de TI ]</span>
-            <p>Governança da informação, sistemas próprios, integração de ERP e agentes de IA.</p>
+            <p>Governança da informação, sistemas próprios, integração de ERP e agentes-IA.</p>
             <span class="cv-download">Baixar PDF ↓</span>
           </a>
 
@@ -617,13 +692,14 @@
       <p>
         <strong>Victor Mordekai Ferreira</strong><br>
         © <span data-year>2026</span> — Currículo vivo. Conteúdo, nomenclaturas e frameworks dos projetos
-        VMORDEKAI®, RETEAR e FEITURA protegidos por direitos autorais.
+        VMORDEKAI, RETEAR e FEITURA protegidos por direitos autorais.
       </p>
 
       <nav class="footer-links" aria-label="Projetos">
         <a href="pages/vmordekai.html">VMORDEKAI</a>
         <a href="pages/retear.html">RETEAR</a>
         <a href="pages/feitura.html">FEITURA</a>
+        <a href="https://victormordekai.github.io/ourela-ia/" target="_blank" rel="noopener noreferrer">OURELA-IA</a>
         <a href="pages/agentes-ia.html">Agentes-IA</a>
         <a href="pages/matriz-aderencia.html">Matriz de Aderência</a>
       </nav>

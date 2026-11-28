@@ -312,7 +312,7 @@
 
 .case-metrics{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(4,1fr);
   gap:1rem;
   margin-top:2rem;
 }
@@ -431,6 +431,9 @@
 /* ---------- Responsivo ---------- */
 
 @media (max-width:1100px){
+  .case-metrics{
+    grid-template-columns:repeat(2,1fr);
+  }
   .ag-hero-grid,
   .doc-sheet{
     grid-template-columns:1fr;

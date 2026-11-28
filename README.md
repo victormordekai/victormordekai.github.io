@@ -7,7 +7,7 @@ Currículo em várias páginas: o núcleo apresenta perfil, trajetória, compet�
 | Arquivo | Conteúdo | ID visual |
 |---|---|---|
 | `index.html` | Currículo vivo: perfil, trajetória, projetos, competências, formação, contato | Núcleo retrô-futurista (marrom, laranja, amarelo, azul petróleo) |
-| `pages/vmordekai.html` | VMORDEKAI®: design, produto, private label, Design Thinking | VMORDEKAI® (tokens do repositório VMORDEKAI) |
+| `pages/vmordekai.html` | VMORDEKAI: design, produto, private label, Design Thinking | VMORDEKAI (tokens do repositório VMORDEKAI) |
 | `pages/retear.html` | RETEAR: frentes estruturais, governança aplicada, HUD metal-slung | RETEAR (Inter, navy/teal, #060606) |
 | `pages/feitura.html` | FEITURA: frente de convergência, hierarquia e anatomia | FEITURA (olive, DM Sans/Mono, Libre Baskerville) |
 | `pages/agentes-ia.html` | Agentes-IA com aderência a negócios: DT × DDD, governança, contratos, memorandos e SLAs | Núcleo, dominância azul petróleo |
@@ -17,9 +17,9 @@ Currículo em várias páginas: o núcleo apresenta perfil, trajetória, compet�
 
 ```
 Currículo (index)
-├── VMORDEKAI®            ecossistema · design, produto, branding, produção
+├── VMORDEKAI            ecossistema · design, produto, branding, produção
 ├── RETEAR               ecossistema · gestão, rastreabilidade, governança
-│   └── FEITURA          frente de convergência (origem VMORDEKAI®, método RETEAR)
+│   └── FEITURA          frente de convergência (origem VMORDEKAI, método RETEAR)
 └── Agentes-IA            desenvolvimento de agentes com aderência a negócios
     └── Matriz de Aderência   sistema de engenharia de prompt
 ```
@@ -117,7 +117,7 @@ No GitHub Pages funciona sem ajuste.
 
 ## Imagens e logos externos
 
-Para não duplicar arquivos pesados, os logos da RETEAR e as fotos de produto da VMORDEKAI® são lidos dos sites publicados:
+Para não duplicar arquivos pesados, os logos da RETEAR e as fotos de produto da VMORDEKAI são lidos dos sites publicados:
 
 - `https://victormordekai.github.io/RE-TEAR/assets/logo/`
 - `https://victormordekai.github.io/VMORDEKAI/imagens/produtos/`

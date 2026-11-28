@@ -11,33 +11,33 @@
   const stages = [
     {
       dt: ['Imersão', 'Observar o processo com quem executa. Ouvir antes de automatizar.'],
-      ddd: ['Linguagem ubíqua', 'Glossário único do domínio: os termos que a operação realmente usa viram os termos do agente.'],
+      ddd: ['Linguagem ubíqua', 'Glossário único do domínio: os termos que a operação realmente usa viram os termos do agente-IA.'],
       out: ['Mapa do problema', 'Problema real descrito na língua do negócio, com dores, exceções e responsáveis.']
     },
     {
       dt: ['Análise e síntese', 'Agrupar o que foi observado e decidir o que importa.'],
-      ddd: ['Contextos delimitados', 'Separar domínios (comercial, produção, administrativo) e definir onde cada agente atua e onde não atua.'],
-      out: ['Escopo do agente', 'Fronteira clara: o que o agente lê, o que propõe e o que nunca faz.']
+      ddd: ['Contextos delimitados', 'Separar domínios (comercial, produção, administrativo) e definir onde cada agente-IA atua e onde não atua.'],
+      out: ['Escopo do agente-IA', 'Fronteira clara: o que o agente-IA lê, o que propõe e o que nunca faz.']
     },
     {
       dt: ['Ideação', 'Gerar alternativas de solução com as áreas envolvidas.'],
-      ddd: ['Agregados e regras', 'Modelar entidades, invariantes e regras de negócio que o agente precisa respeitar.'],
+      ddd: ['Agregados e regras', 'Modelar entidades, invariantes e regras de negócio que o agente-IA precisa respeitar.'],
       out: ['Regras de negócio', 'Regras explícitas e verificáveis, escritas antes do prompt.']
     },
     {
       dt: ['Prototipação', 'Construir rápido, pequeno e testável.'],
       ddd: ['Contratos e eventos', 'Contratos de dados de entrada e saída e eventos de domínio que registram cada fato.'],
-      out: ['Agente piloto', 'Prompt de sistema versionado, com entradas e saídas padronizadas.']
+      out: ['Agente-IA piloto', 'Prompt de sistema versionado, com entradas e saídas padronizadas.']
     },
     {
       dt: ['Teste', 'Validar com usuários reais e casos de borda.'],
       ddd: ['Homologação por evidência', 'Critérios de aceite por gate. Homologa quem não executou a entrega.'],
-      out: ['Agente homologado', 'Evidência registrada, versão congelada e responsável nomeado.']
+      out: ['Agente-IA homologado', 'Evidência registrada, versão congelada e responsável nomeado.']
     },
     {
       dt: ['Operação', 'Acompanhar, aprender e ajustar.'],
       ddd: ['Governança contínua', 'Cadastro, menor privilégio e rastreabilidade de cada execução.'],
-      out: ['Agente em operação', 'Ferramenta de apoio à decisão, nunca o decisor final.']
+      out: ['Agente-IA em operação', 'Apoio integral, autônomo dentro da alçada; o que passa dela volta aos agentes-chave.']
     }
   ];
 
