@@ -143,3 +143,24 @@ button{
     transform:none;
   }
 }
+
+/* mesma regra por atributo: o script do <head> marca
+   html[data-motion="reduced"] a partir da preferência do sistema
+   (mobile e desktop) e acompanha mudanças sem recarregar a página.
+   O atributo também deixa pronto um futuro seletor manual. */
+
+html[data-motion="reduced"]{
+  scroll-behavior:auto !important;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after{
+  animation:none !important;
+  transition:none !important;
+}
+
+html[data-motion="reduced"] .fade-up{
+  opacity:1;
+  transform:none;
+}

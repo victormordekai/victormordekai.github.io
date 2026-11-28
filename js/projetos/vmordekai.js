@@ -22,7 +22,7 @@
   const frames = Array.from(document.querySelectorAll('.vm-frame img'));
   let current = 0;
 
-  if (frames.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (frames.length > 1 && !(window.vmReduceMotion ? window.vmReduceMotion() : window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     frames.forEach((img, i) => img.classList.toggle('is-off', i !== 0));
     setInterval(() => {
       const alive = frames.filter((img) => img.isConnected);

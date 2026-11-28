@@ -12,7 +12,7 @@
 
   const orb = document.getElementById('rt-orb');
 
-  if (orb && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (orb && !(window.vmReduceMotion ? window.vmReduceMotion() : window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     window.addEventListener('mousemove', (e) => {
       const x = (e.clientX / window.innerWidth - .5) * 60;
       const y = (e.clientY / window.innerHeight - .5) * 60;

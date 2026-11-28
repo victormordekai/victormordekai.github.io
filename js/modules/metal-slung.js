@@ -40,7 +40,7 @@ window.MetalSlung = (() => {
 
     const canvas = system.querySelector('#metalParticles');
     const ctx = canvas.getContext('2d');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = (window.vmReduceMotion ? window.vmReduceMotion() : window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     const resize = () => {
       canvas.width = canvas.offsetWidth;

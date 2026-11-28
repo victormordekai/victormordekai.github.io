@@ -8,7 +8,7 @@
 
 (() => {
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = (window.vmReduceMotion ? window.vmReduceMotion() : window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------- Terminal ---------- */
 
@@ -187,7 +187,8 @@
   const dots = Array.from(tv.querySelectorAll('.tv-dot'));
   const knob = tv.querySelector('#tv-knob');
   const label = tv.querySelector('#tv-ch');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* lida a cada uso: acompanha a preferência do sistema em tempo real */
+  const isReduced = () => (window.vmReduceMotion ? window.vmReduceMotion() : window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const DRIZZLE_MS = 700;
   const SWEEP_MS = 1250;
@@ -224,7 +225,7 @@
     channel.querySelectorAll('[data-count]').forEach((el) => {
       const target = Number(el.dataset.count);
       const suffix = el.dataset.suffix || '';
-      if (reduce) { el.textContent = target + suffix; return; }
+      if (isReduced()) { el.textContent = target + suffix; return; }
       const start = performance.now();
       const step = (now) => {
         const p = Math.min((now - start) / 900, 1);
@@ -250,7 +251,7 @@
     const items = store[index];
     const job = ++typingJob;
 
-    if (reduce) {
+    if (isReduced()) {
       items.forEach(({ node, text }) => { node.nodeValue = text; });
       return done && done();
     }
@@ -299,7 +300,7 @@
     store[current].forEach(({ node, text }) => { node.nodeValue = text; });
 
     /* canal novo entra com a tela vazia: o texto será escrito */
-    if (!reduce) store[next].forEach(({ node }) => { node.nodeValue = ''; });
+    if (!isReduced()) store[next].forEach(({ node }) => { node.nodeValue = ''; });
 
     channels[current].hidden = true;
     channels[next].hidden = false;
@@ -315,7 +316,7 @@
     current = next;
 
     countUp(channels[next]);
-    setTimeout(() => typeChannel(next, sweep), reduce ? 0 : DRIZZLE_MS * .45);
+    setTimeout(() => typeChannel(next, sweep), isReduced() ? 0 : DRIZZLE_MS * .45);
   };
 
   knob.addEventListener('click', () => { manualUntil = Date.now() + 20000; show(current + 1); });
@@ -334,11 +335,10 @@
   /* primeira exibição: canal 01 escrito na tela e varrido uma vez */
   typeChannel(0, sweep);
 
-  if (!reduce) {
-    setInterval(() => {
-      if (paused || Date.now() < manualUntil || document.hidden) return;
-      show(current + 1);
-    }, 9000);
-  }
+  /* troca automática só quando o sistema não pede movimento reduzido */
+  setInterval(() => {
+    if (isReduced() || paused || Date.now() < manualUntil || document.hidden) return;
+    show(current + 1);
+  }, 9000);
 
 })();
