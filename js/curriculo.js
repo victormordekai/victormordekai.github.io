@@ -169,8 +169,11 @@
 
 /* =========================================================
    TV DE PROJETOS — troca de canais
-   · botão giratório: próximo canal, com estática
-   · pontos: vai direto ao canal
+   · botão giratório: próximo canal
+   · transição: tela verde com chuvisco (sem clarão branco)
+   · o conteúdo é escrito na tela, caractere a caractere
+   · depois de escrito, uma faixa de varredura de osciloscópio
+     passa uma vez e faz o conteúdo tremer enquanto passa
    · troca automática a cada 9 s; pausa ao passar o mouse,
      ao focar e por 20 s após uma troca manual
 ========================================================= */
@@ -186,10 +189,36 @@
   const label = tv.querySelector('#tv-ch');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const DRIZZLE_MS = 700;
+  const SWEEP_MS = 1250;
+  const CHARS_PER_TICK = 3;
+
   let current = 0;
   let turns = 0;
   let paused = false;
   let manualUntil = 0;
+  let typingJob = 0;
+
+  /* ---------- textos de cada canal (guardados uma vez) ---------- */
+
+  const textNodesOf = (channel) => {
+    const walker = document.createTreeWalker(channel, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => {
+        if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const parent = node.parentElement;
+        if (parent.closest('#console-type')) return NodeFilter.FILTER_REJECT;
+        if (parent.closest('[data-count]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    return nodes;
+  };
+
+  const store = channels.map((ch) => textNodesOf(ch).map((node) => ({ node, text: node.nodeValue })));
+
+  /* ---------- contadores ---------- */
 
   const countUp = (channel) => {
     channel.querySelectorAll('[data-count]').forEach((el) => {
@@ -206,23 +235,87 @@
     });
   };
 
+  /* ---------- varredura de osciloscópio ---------- */
+
+  const sweep = () => {
+    tv.classList.remove('is-sweeping');
+    void tv.offsetWidth;
+    tv.classList.add('is-sweeping');
+    setTimeout(() => tv.classList.remove('is-sweeping'), SWEEP_MS + 50);
+  };
+
+  /* ---------- escrita na tela ---------- */
+
+  const typeChannel = (index, done) => {
+    const items = store[index];
+    const job = ++typingJob;
+
+    if (reduce) {
+      items.forEach(({ node, text }) => { node.nodeValue = text; });
+      return done && done();
+    }
+
+    items.forEach(({ node }) => { node.nodeValue = ''; });
+
+    let i = 0;
+    let pos = 0;
+    let caretEl = null;
+
+    const tick = () => {
+      if (job !== typingJob) return;
+      if (i >= items.length) {
+        if (caretEl) caretEl.classList.remove('is-typing-caret');
+        return done && done();
+      }
+      const { node, text } = items[i];
+      const parent = node.parentElement;
+      if (caretEl !== parent) {
+        if (caretEl) caretEl.classList.remove('is-typing-caret');
+        caretEl = parent;
+        caretEl.classList.add('is-typing-caret');
+      }
+      pos = Math.min(pos + CHARS_PER_TICK, text.length);
+      node.nodeValue = text.slice(0, pos);
+      if (pos >= text.length) { i += 1; pos = 0; }
+      requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+  };
+
+  /* ---------- troca de canal ---------- */
+
   const show = (index) => {
     const next = (index + channels.length) % channels.length;
     if (next === current) return;
+
     tv.classList.remove('is-tuning');
     void tv.offsetWidth;
     tv.classList.add('is-tuning');
+    setTimeout(() => tv.classList.remove('is-tuning'), DRIZZLE_MS);
+
+    /* canal anterior: texto restaurado, para não ficar pela metade */
+    typingJob += 1;
+    store[current].forEach(({ node, text }) => { node.nodeValue = text; });
+
+    /* canal novo entra com a tela vazia: o texto será escrito */
+    if (!reduce) store[next].forEach(({ node }) => { node.nodeValue = ''; });
+
     channels[current].hidden = true;
     channels[next].hidden = false;
+
     dots.forEach((d, i) => {
       d.classList.toggle('is-active', i === next);
       d.setAttribute('aria-selected', String(i === next));
     });
+
     turns += 1;
     knob.style.transform = `rotate(${turns * 90}deg)`;
     label.textContent = 'CH ' + channels[next].dataset.channel;
     current = next;
-    if (next !== 0) countUp(channels[next]);
+
+    countUp(channels[next]);
+    setTimeout(() => typeChannel(next, sweep), reduce ? 0 : DRIZZLE_MS * .45);
   };
 
   knob.addEventListener('click', () => { manualUntil = Date.now() + 20000; show(current + 1); });
@@ -237,6 +330,9 @@
     if (e.key === 'ArrowRight') { manualUntil = Date.now() + 20000; show(current + 1); }
     if (e.key === 'ArrowLeft') { manualUntil = Date.now() + 20000; show(current - 1); }
   });
+
+  /* primeira exibição: canal 01 escrito na tela e varrido uma vez */
+  typeChannel(0, sweep);
 
   if (!reduce) {
     setInterval(() => {
