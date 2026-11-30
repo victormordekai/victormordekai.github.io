@@ -29,6 +29,22 @@
       typeTarget.textContent = lines[lines.length - 1];
     } else {
 
+      /* reserva a altura da frase mais longa, para a TV não mudar de
+         tamanho enquanto o terminal escreve e apaga */
+      const reserve = () => {
+        const probe = typeTarget.cloneNode(false);
+        probe.removeAttribute('id');
+        probe.setAttribute('aria-hidden', 'true');
+        probe.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:' + typeTarget.clientWidth + 'px';
+        typeTarget.parentElement.appendChild(probe);
+        let max = 0;
+        lines.forEach((l) => { probe.textContent = l; max = Math.max(max, probe.offsetHeight); });
+        probe.remove();
+        if (max) typeTarget.style.minHeight = max + 'px';
+      };
+      reserve();
+      window.addEventListener('resize', reserve);
+
       let line = 0;
       let char = 0;
       let deleting = false;
@@ -247,16 +263,32 @@
 
   /* ---------- escrita na tela ---------- */
 
+  const clearGhosts = () => {
+    tv.querySelectorAll('.tv-ghost').forEach((g) => g.remove());
+    store.forEach((items) => items.forEach((it) => { it.ghost = null; }));
+  };
+
   const typeChannel = (index, done) => {
     const items = store[index];
     const job = ++typingJob;
+
+    clearGhosts();
 
     if (isReduced()) {
       items.forEach(({ node, text }) => { node.nodeValue = text; });
       return done && done();
     }
 
-    items.forEach(({ node }) => { node.nodeValue = ''; });
+    /* o texto não escrito continua no lugar, invisível (tv-ghost) */
+    items.forEach((it) => {
+      it.node.nodeValue = '';
+      const ghost = document.createElement('span');
+      ghost.className = 'tv-ghost';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.textContent = it.text;
+      it.node.parentNode.insertBefore(ghost, it.node.nextSibling);
+      it.ghost = ghost;
+    });
 
     let i = 0;
     let pos = 0;
@@ -265,19 +297,19 @@
     const tick = () => {
       if (job !== typingJob) return;
       if (i >= items.length) {
-        if (caretEl) caretEl.classList.remove('is-typing-caret');
         return done && done();
       }
       const { node, text } = items[i];
-      const parent = node.parentElement;
-      if (caretEl !== parent) {
-        if (caretEl) caretEl.classList.remove('is-typing-caret');
-        caretEl = parent;
-        caretEl.classList.add('is-typing-caret');
+      /* cursor preso ao início do texto ainda não escrito: largura zero */
+      if (caretEl !== items[i].ghost) {
+        if (caretEl) caretEl.classList.remove('is-caret');
+        caretEl = items[i].ghost;
+        caretEl.classList.add('is-caret');
       }
       pos = Math.min(pos + CHARS_PER_TICK, text.length);
       node.nodeValue = text.slice(0, pos);
-      if (pos >= text.length) { i += 1; pos = 0; }
+      items[i].ghost.textContent = text.slice(pos);
+      if (pos >= text.length) { items[i].ghost.remove(); items[i].ghost = null; i += 1; pos = 0; }
       requestAnimationFrame(tick);
     };
 
@@ -297,10 +329,20 @@
 
     /* canal anterior: texto restaurado, para não ficar pela metade */
     typingJob += 1;
+    clearGhosts();
     store[current].forEach(({ node, text }) => { node.nodeValue = text; });
 
     /* canal novo entra com a tela vazia: o texto será escrito */
-    if (!isReduced()) store[next].forEach(({ node }) => { node.nodeValue = ''; });
+    if (!isReduced()) {
+      store[next].forEach((it) => {
+        it.node.nodeValue = '';
+        const ghost = document.createElement('span');
+        ghost.className = 'tv-ghost';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.textContent = it.text;
+        it.node.parentNode.insertBefore(ghost, it.node.nextSibling);
+      });
+    }
 
     channels[current].hidden = true;
     channels[next].hidden = false;

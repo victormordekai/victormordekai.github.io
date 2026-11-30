@@ -1065,6 +1065,11 @@
    TV DE PROJETOS (console com canais)
 ========================================================= */
 
+/* tamanho físico fixo da TV: todos os canais ficam empilhados na mesma
+   célula da grade, inclusive os ocultos (só invisíveis), então a tela
+   assume a altura do canal mais alto naquele aparelho e não muda na
+   troca. O que varia é só o conteúdo da tela verde. */
+
 .tv .console-screen{
   display:grid;
   min-height:440px;
@@ -1078,7 +1083,24 @@
 }
 
 .tv .channel[hidden]{
-  display:none;
+  display:flex;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+/* texto ainda não escrito: ocupa o lugar, mas fica invisível,
+   para a escrita na tela não empurrar nem encolher o layout */
+.tv .tv-ghost{
+  color:transparent !important;
+  text-shadow:none !important;
+}
+
+/* cursor de escrita: absoluto, sem largura, não quebra linha */
+.tv .tv-ghost.is-caret::before{
+  content:"▌";
+  position:absolute;
+  color:#bfe9c8 !important;
+  animation:blink .6s steps(1) infinite;
 }
 
 .tv-static{
@@ -1321,7 +1343,6 @@
 }
 
 @media (max-width:560px){
-  .tv .console-screen{ min-height:470px; }
   .ch-ad{ font-size:1.3rem; }
 }
 
