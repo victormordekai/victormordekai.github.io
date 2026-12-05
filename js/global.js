@@ -82,3 +82,39 @@
   });
 
 })();
+
+/* =========================================================
+   ACESSIBILIDADE · DESCRIÇÃO DE IMAGEM AUTOMÁTICA
+   Toda imagem de conteúdo (alt preenchido) ganha, logo depois,
+   um bloco "[DESCRIÇÃO DE IMAGEM: ...]". O bloco só aparece no
+   modo de movimento reduzido (CSS em base.css), sem botão na
+   página. Descrições escritas à mão no HTML têm prioridade;
+   ícones de interface com rótulo visível usam data-desc="off".
+   Também cobre conteúdo carregado depois (módulos via fetch).
+========================================================= */
+
+(() => {
+
+  const describe = (img) => {
+    const alt = (img.getAttribute('alt') || '').trim();
+    if (!alt || img.dataset.desc === 'off') return;
+    const next = img.nextElementSibling;
+    if (next && next.classList.contains('img-desc')) return;
+    const desc = document.createElement('span');
+    desc.className = 'img-desc';
+    desc.textContent = '[DESCRIÇÃO DE IMAGEM: ' + alt + ']';
+    img.insertAdjacentElement('afterend', desc);
+  };
+
+  const scan = (root) => {
+    if (root.tagName === 'IMG') describe(root);
+    if (root.querySelectorAll) root.querySelectorAll('img').forEach(describe);
+  };
+
+  scan(document.body);
+
+  new MutationObserver((records) => {
+    records.forEach((r) => r.addedNodes.forEach((n) => { if (n.nodeType === 1) scan(n); }));
+  }).observe(document.body, { childList: true, subtree: true });
+
+})();

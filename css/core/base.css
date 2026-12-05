@@ -164,3 +164,39 @@ html[data-motion="reduced"] .fade-up{
   opacity:1;
   transform:none;
 }
+
+/* =========================================================
+   ACESSIBILIDADE · IMAGENS EM DESCRIÇÃO
+   Sem botão na página: quando o sistema (celular ou desktop)
+   pede movimento reduzido, html[data-motion="reduced"] troca as
+   imagens de conteúdo pela descrição em texto
+   "[DESCRIÇÃO DE IMAGEM: ...]". Fora desse modo, a descrição
+   não aparece nem é lida duas vezes (o leitor de tela usa o alt).
+   Ícones de interface com rótulo visível usam data-desc="off".
+========================================================= */
+
+.img-desc{
+  display:none;
+}
+
+html[data-motion="reduced"] img:not([alt=""]):not([data-desc="off"]){
+  display:none !important;
+}
+
+html[data-motion="reduced"] .hero-sun,
+html[data-motion="reduced"] .hero-horizon{
+  display:none;
+}
+
+html[data-motion="reduced"] .img-desc{
+  display:block;
+  margin:0 0 1rem;
+  padding:.8rem 1rem;
+  border:1px dashed currentColor;
+  border-radius:6px;
+  font-family:var(--font-mono, ui-monospace, monospace);
+  font-size:.82rem;
+  line-height:1.55;
+  text-align:left;
+  opacity:.92;
+}

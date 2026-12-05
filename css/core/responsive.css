@@ -11,6 +11,13 @@
     grid-template-columns:1fr;
   }
 
+  /* coluna única que não passa da largura da tela: 1fr sozinho
+     aceita conteúdo mais largo (min-content) e empurrava o hero
+     e a TV para fora da tela no celular */
+  .hero-content{
+    grid-template-columns:minmax(0,1fr);
+  }
+
   .pillars{
     grid-template-columns:repeat(2,1fr);
   }

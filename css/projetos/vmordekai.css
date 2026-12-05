@@ -398,3 +398,36 @@
     padding:1.6rem;
   }
 }
+
+/* acessibilidade: com movimento reduzido, molduras e galeria viram
+   blocos de texto (as fotos dão lugar às descrições de imagem) */
+
+html[data-motion="reduced"] .vm-frame,
+html[data-motion="reduced"] .vm-piece{
+  aspect-ratio:auto;
+  clip-path:none;
+  display:flex;
+  flex-direction:column;
+  gap:.8rem;
+  padding:1.2rem;
+  color:var(--vm-white);
+}
+
+html[data-motion="reduced"] .vm-frame .fallback{
+  display:none;
+}
+
+html[data-motion="reduced"] .vm-frame .img-desc,
+html[data-motion="reduced"] .vm-piece .img-desc{
+  margin:0;
+}
+
+html[data-motion="reduced"] .vm-piece figcaption{
+  position:static;
+  padding:0;
+  background:none;
+}
+
+html[data-motion="reduced"] .vm-gallery{
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
