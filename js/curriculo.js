@@ -6,6 +6,28 @@
    · competências: abas acessíveis
 ========================================================= */
 
+/* ---------- Contador em sequência (data-seq) ----------
+   data-seq="1:800 2:380 3:800 …" → mostra cada valor e espera os ms indicados
+   antes do próximo; o último valor fica. Com movimento reduzido, mostra o final. */
+
+const vmCountSequence = (el, reduced) => {
+  const steps = el.dataset.seq.trim().split(/\s+/).map((t) => {
+    const [v, ms] = t.split(':');
+    return { v, ms: Number(ms) || 0 };
+  });
+  const suffix = el.dataset.suffix || '';
+  const job = (el._seqJob = (el._seqJob || 0) + 1);
+  if (reduced) { el.textContent = steps[steps.length - 1].v + suffix; return; }
+  let i = 0;
+  const next = () => {
+    if (el._seqJob !== job || i >= steps.length) return;
+    const { v, ms } = steps[i++];
+    el.textContent = v + suffix;
+    if (i < steps.length) setTimeout(next, ms);
+  };
+  next();
+};
+
 (() => {
 
   const reduceMotion = (window.vmReduceMotion ? window.vmReduceMotion() : window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -84,6 +106,7 @@
   const counters = document.querySelectorAll('[data-count]');
 
   const runCounter = (el) => {
+    if (el.dataset.seq) { vmCountSequence(el, reduceMotion); return; }
     const target = Number(el.dataset.count);
     const suffix = el.dataset.suffix || '';
     if (reduceMotion) {
@@ -239,6 +262,7 @@
 
   const countUp = (channel) => {
     channel.querySelectorAll('[data-count]').forEach((el) => {
+      if (el.dataset.seq) { vmCountSequence(el, isReduced()); return; }
       const target = Number(el.dataset.count);
       const suffix = el.dataset.suffix || '';
       if (isReduced()) { el.textContent = target + suffix; return; }
